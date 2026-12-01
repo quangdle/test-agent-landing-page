@@ -1,0 +1,1880 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SLOWER — AI Professional Services | Ho Chi Minh City</title>
+  <!-- Google Fonts: Inter & Space Grotesk -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['"Space Grotesk"', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#06070A',
+            darkCard: '#0D1017',
+            lightCanvas: '#F8FAFC',
+            slower: {
+              navy: '#0A192F',
+              dark: '#050505',
+              blue: '#2563EB',
+              cyan: '#22D3EE',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #050505;
+      color: #ffffff;
+      overflow-x: hidden;
+    }
+
+    /* Strict typography rule for Section 1 body text: No bold, no italics, weight 400 */
+    .hero-body-strict {
+      font-weight: 400 !important;
+      font-style: normal !important;
+    }
+
+    /* Glassmorphism badges */
+    .glass-pill {
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(125, 211, 252, 0.22);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 8px 24px -6px rgba(3, 7, 18, 0.55), inset 0 1px 0 0 rgba(255, 255, 255, 0.12);
+      transition: all 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .glass-pill:hover {
+      background: rgba(56, 189, 248, 0.15);
+      border-color: rgba(56, 189, 248, 0.48);
+      box-shadow: 0 0 24px rgba(56, 189, 248, 0.22), inset 0 1px 0 0 rgba(255, 255, 255, 0.2);
+      transform: translateY(-1px);
+    }
+
+    /* Tech grid overlay for Commitments section */
+    .bg-tech-grid {
+      background-size: 48px 48px;
+      background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    }
+
+    /* Glassmorphism Accordion Card */
+    .commitment-card {
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      transition: all 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .commitment-card.is-open,
+    .commitment-card:hover {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(34, 211, 238, 0.55);
+      box-shadow: 0 0 30px rgba(34, 211, 238, 0.14);
+    }
+
+    .accordion-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.38s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+      opacity: 0;
+    }
+
+    .commitment-card.is-open .accordion-content,
+    .commitment-card:hover .accordion-content {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+
+    .accordion-inner {
+      overflow: hidden;
+    }
+
+    /* Scroll reveal animations */
+    .reveal-left {
+      opacity: 0;
+      transform: translateX(-32px);
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal-up {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal-visible {
+      opacity: 1 !important;
+      transform: translate(0, 0) !important;
+    }
+
+    /* Section 4 & 5: Dot Matrix, Outlined Principle Numbers, Node Pulse & Leadership Reveal */
+    .bg-dot-matrix {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 0);
+      background-size: 30px 30px;
+    }
+
+    .principle-num {
+      font-family: 'Space Grotesk', sans-serif;
+      -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.16);
+      color: transparent;
+      transition: all 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .principle-item.is-active .num-1 {
+      -webkit-text-stroke: 1.5px rgba(99, 102, 241, 0.85);
+      color: rgba(99, 102, 241, 0.16);
+    }
+    .principle-item.is-active .num-2 {
+      -webkit-text-stroke: 1.5px rgba(6, 182, 212, 0.85);
+      color: rgba(6, 182, 212, 0.16);
+    }
+    .principle-item.is-active .num-3 {
+      -webkit-text-stroke: 1.5px rgba(20, 184, 166, 0.85);
+      color: rgba(20, 184, 166, 0.16);
+    }
+    .principle-item.is-active .num-4 {
+      -webkit-text-stroke: 1.5px rgba(16, 185, 129, 0.85);
+      color: rgba(16, 185, 129, 0.16);
+    }
+
+    .principle-card {
+      opacity: 0.22;
+      transform: translateY(26px);
+      filter: blur(2px);
+      transition:
+        opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+        filter 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+        border-color 0.35s ease,
+        background-color 0.35s ease;
+    }
+
+    @media (min-width: 768px) {
+      .principle-left .principle-card {
+        transform: translate(-24px, 18px);
+      }
+      .principle-right .principle-card {
+        transform: translate(24px, 18px);
+      }
+    }
+
+    .principle-item.is-active .principle-card {
+      opacity: 1;
+      transform: translate(0, 0);
+      filter: blur(0);
+    }
+
+    @keyframes nodeRipple {
+      0% {
+        transform: scale(1);
+        opacity: 0.75;
+      }
+      100% {
+        transform: scale(2.5);
+        opacity: 0;
+      }
+    }
+
+    .principle-item.is-active .node-ring {
+      animation: nodeRipple 2.2s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+    }
+
+    .reveal-leadership {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal-leadership.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #050505;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e293b;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #334155;
+    }
+
+    /* Subtle pulse for orbital sci-fi arcs */
+    @keyframes pulseSlow {
+      0%, 100% { opacity: 0.82; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.02); }
+    }
+    .animate-pulse-slow {
+      animation: pulseSlow 6s ease-in-out infinite;
+    }
+
+    @keyframes slowFloat {
+      0%, 100% { transform: scale(1.04) translateY(0px); }
+      50% { transform: scale(1.07) translateY(-8px); }
+    }
+    .animate-bg-float {
+      animation: slowFloat 16s ease-in-out infinite;
+    }
+
+    /* Animated gradient sweep for "SLOWER" wordmark in Our Story */
+    @keyframes slowerWordmarkSweep {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .slower-wordmark-gradient {
+      background: linear-gradient(
+        90deg,
+        #E2E8F0 0%,
+        #38BDF8 24%,
+        #3B82F6 50%,
+        #93C5FD 76%,
+        #F8FAFC 100%
+      );
+      background-size: 220% 220%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: slowerWordmarkSweep 7s ease-in-out infinite;
+    }
+
+    .slower-wordmark-gradient.motion-paused {
+      animation-play-state: paused;
+    }
+
+    .story-hairline {
+      height: 1px;
+      background: linear-gradient(90deg, transparent 0%, rgba(56, 189, 248, 0.38) 50%, transparent 100%);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-blue-600 selection:text-white">
+
+  <!-- =====================================================================
+       SECTION 1: ABOUT SLOWER (Classic Cinematic Hero Banner - 100vh)
+       ===================================================================== -->
+  <section id="about" class="relative h-screen min-h-[640px] flex flex-col justify-between overflow-hidden bg-[#05070D]">
+    <!-- Z-0: Background Modern Tech/Office Image + Slower Brand Palette AI Watermark -->
+    <div class="absolute inset-0 z-0 overflow-hidden bg-[#05070D]">
+      <img 
+        src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=2000&q=80" 
+        onerror="this.onerror=null;this.src='https://placehold.co/1920x1080/05070d/1e293b?text=SLOWER+AI+WORKSPACE';"
+        alt="Modern Tech Office Architecture" 
+        class="w-full h-full object-cover object-center opacity-35 mix-blend-luminosity animate-bg-float"
+      />
+
+      <!-- Slower Brand Ambient Radial Glows (Indigo, Electric Blue & Cyan) -->
+      <div class="absolute -top-32 left-1/2 -translate-x-1/2 w-[820px] h-[420px] rounded-full bg-gradient-to-r from-[#6366F1]/20 via-[#38BDF8]/16 to-[#3B82F6]/18 blur-[130px] pointer-events-none"></div>
+      <div class="absolute bottom-0 right-1/4 w-[540px] h-[340px] rounded-full bg-[#38BDF8]/10 blur-[120px] pointer-events-none"></div>
+
+      <!-- Subtle Slower AI Architectural & Neural Mesh Watermark Overlay -->
+      <svg class="absolute inset-0 w-full h-full opacity-40 pointer-events-none" viewBox="0 0 1440 900" fill="none" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="heroWatermarkGlow" cx="50%" cy="48%" r="55%">
+            <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.24" />
+            <stop offset="50%" stop-color="#6366F1" stop-opacity="0.11" />
+            <stop offset="100%" stop-color="#05070D" stop-opacity="0" />
+          </radialGradient>
+          <linearGradient id="heroArcGrad" x1="200" y1="200" x2="1240" y2="700" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#6366F1" stop-opacity="0.32" />
+            <stop offset="50%" stop-color="#38BDF8" stop-opacity="0.38" />
+            <stop offset="100%" stop-color="#3B82F6" stop-opacity="0.24" />
+          </linearGradient>
+        </defs>
+        <circle cx="720" cy="440" r="560" fill="url(#heroWatermarkGlow)" />
+        <!-- Concentric Architectural Rings in Slower Cyan & Indigo -->
+        <circle cx="720" cy="450" r="245" stroke="rgba(125,211,252,0.12)" stroke-width="1" />
+        <circle cx="720" cy="450" r="375" stroke="url(#heroArcGrad)" stroke-width="1.1" stroke-dasharray="6 8" />
+        <circle cx="720" cy="450" r="515" stroke="rgba(99,102,241,0.12)" stroke-width="1" />
+        <!-- Perspective Grid & Neural Connection Vectors -->
+        <line x1="120" y1="160" x2="1320" y2="740" stroke="rgba(56,189,248,0.11)" stroke-width="1" />
+        <line x1="1320" y1="160" x2="120" y2="740" stroke="rgba(99,102,241,0.11)" stroke-width="1" />
+        <line x1="720" y1="40" x2="720" y2="860" stroke="rgba(125,211,252,0.07)" stroke-width="1" />
+        <line x1="160" y1="450" x2="1280" y2="450" stroke="rgba(125,211,252,0.07)" stroke-width="1" />
+        <!-- Subtle Luminous Slower Nodes -->
+        <circle cx="480" cy="330" r="3" fill="#38BDF8" fill-opacity="0.55" />
+        <circle cx="960" cy="330" r="3" fill="#6366F1" fill-opacity="0.55" />
+        <circle cx="480" cy="570" r="3" fill="#3B82F6" fill-opacity="0.5" />
+        <circle cx="960" cy="570" r="3" fill="#38BDF8" fill-opacity="0.5" />
+        <circle cx="720" cy="205" r="3.5" fill="#7DD3FC" fill-opacity="0.5" />
+        <circle cx="720" cy="695" r="3.5" fill="#818CF8" fill-opacity="0.5" />
+      </svg>
+    </div>
+
+    <!-- Z-10: Heavy Dark Navy-Obsidian Overlay for Crisp Readability -->
+    <div class="absolute inset-0 z-10" style="background: linear-gradient(180deg, rgba(5, 7, 13, 0.82) 0%, rgba(5, 8, 17, 0.72) 50%, rgba(5, 7, 13, 0.92) 100%);"></div>
+
+    <!-- Z-20: Top Navigation Header -->
+    <header class="relative z-20 w-full px-6 sm:px-10 md:px-16 pt-6 sm:pt-8">
+      <div class="max-w-7xl mx-auto flex items-center justify-between">
+        <!-- Brand Name with Slower Cyan/Indigo Accent -->
+        <a href="#about" class="inline-flex items-center gap-2.5 text-white font-bold text-xl sm:text-2xl tracking-[0.26em] uppercase select-none group">
+          <span class="w-2 h-2 rounded-full bg-gradient-to-tr from-[#6366F1] to-[#38BDF8] shadow-[0_0_12px_rgba(56,189,248,0.85)] group-hover:scale-125 transition-transform"></span>
+          <span>SLOWER</span>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-7 lg:gap-9 text-xs uppercase tracking-widest text-slate-300">
+          <a href="#our-story" class="hover:text-[#38BDF8] transition-colors">Our Story</a>
+          <a href="#commitments" class="hover:text-[#38BDF8] transition-colors">Products</a>
+          <a href="#mission" class="hover:text-[#38BDF8] transition-colors">Solutions</a>
+          <a href="#our-spirit" class="hover:text-[#38BDF8] transition-colors">Customers</a>
+          <a href="#leadership" class="hover:text-[#38BDF8] transition-colors">Resources</a>
+          <a href="#contact" class="hover:text-[#38BDF8] transition-colors">Partners</a>
+          <a href="#about" class="px-4 py-2 rounded-full bg-[#38BDF8]/10 border border-[#38BDF8]/35 text-white hover:bg-[#38BDF8]/20 hover:border-[#38BDF8]/60 transition-all">About Us</a>
+        </nav>
+
+        <!-- Mobile Hamburger Button -->
+        <button 
+          type="button" 
+          id="mobile-menu-btn"
+          aria-label="Toggle Navigation Menu"
+          class="md:hidden p-2.5 rounded-xl bg-sky-400/10 border border-sky-300/20 text-white hover:bg-sky-400/20 transition-colors focus:outline-none"
+        >
+          <svg id="menu-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+          <svg id="menu-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Mobile Dropdown Drawer -->
+      <div id="mobile-menu" class="hidden md:hidden mt-4 rounded-2xl bg-[#070B16]/95 backdrop-blur-xl border border-sky-300/20 p-5 shadow-2xl">
+        <nav class="flex flex-col space-y-3.5 text-xs uppercase tracking-widest text-slate-200">
+          <a href="#our-story" class="mobile-nav-link py-1.5 hover:text-[#38BDF8] transition-colors">Our Story</a>
+          <a href="#commitments" class="mobile-nav-link py-1.5 hover:text-[#38BDF8] transition-colors">Products</a>
+          <a href="#mission" class="mobile-nav-link py-1.5 hover:text-[#38BDF8] transition-colors">Solutions</a>
+          <a href="#our-spirit" class="mobile-nav-link py-1.5 hover:text-[#38BDF8] transition-colors">Customers</a>
+          <a href="#leadership" class="mobile-nav-link py-1.5 hover:text-[#38BDF8] transition-colors">Resources</a>
+          <a href="#contact" class="mobile-nav-link py-1.5 hover:text-[#38BDF8] transition-colors">Partners</a>
+          <a href="#about" class="mobile-nav-link py-2 text-center rounded-xl bg-gradient-to-r from-[#3B82F6] to-[#38BDF8] text-[#05070D] font-semibold">About Us</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Z-20: Center Content (Centered Horizontally & Vertically, Strict Font-Weight 400) -->
+    <div class="relative z-20 flex-1 flex flex-col items-center justify-center text-center px-6 sm:px-10 max-w-4xl mx-auto">
+      <div class="w-14 h-[2px] rounded-full bg-gradient-to-r from-[#6366F1] via-[#38BDF8] to-[#3B82F6] mb-6 opacity-85"></div>
+
+      <h1 class="text-3xl sm:text-5xl md:text-6xl uppercase tracking-[0.22em] sm:tracking-[0.26em] bg-gradient-to-r from-white via-[#E0F2FE] to-[#7DD3FC] bg-clip-text text-transparent mb-7 sm:mb-9 hero-body-strict">
+        ABOUT SLOWER
+      </h1>
+
+      <div class="space-y-5 sm:space-y-6 text-[#E2E8F0] text-sm sm:text-base md:text-lg leading-relaxed max-w-3xl">
+        <p class="hero-body-strict">
+          Founded in 2026 and based in Ho Chi Minh City, Slower is a fast-growing AI professional services company. We work closely with global customers to deliver high-quality solutions, solving practical business problems and enhancing everyday workflows with modern technology.
+        </p>
+        <p class="hero-body-strict">
+          Built on adaptability, ownership, and execution, we are an inclusive team that values diverse perspectives. At Slower, our focus is on making a real impact—growing our people alongside the success of our international customers.
+        </p>
+      </div>
+    </div>
+
+    <!-- Z-20: Bottom Accents (Two Standalone Glassmorphism Pill Tags without Outer Wrapper) -->
+    <div class="relative z-20 mt-auto pb-8 sm:pb-11 px-6 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+      <span class="glass-pill inline-flex items-center gap-2.5 px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm text-[#E0F2FE] tracking-wide hero-body-strict">
+        <span class="w-1.5 h-1.5 rounded-full bg-[#38BDF8] shadow-[0_0_8px_#38BDF8]"></span>
+        <span>AI Professional Services</span>
+      </span>
+      <span class="glass-pill inline-flex items-center gap-2.5 px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm text-[#E0F2FE] tracking-wide hero-body-strict">
+        <span class="w-1.5 h-1.5 rounded-full bg-[#6366F1] shadow-[0_0_8px_#6366F1]"></span>
+        <span>Global Solutions</span>
+      </span>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SECTION 2: OUR STORY ("The Slower Way.")
+       ===================================================================== -->
+  <section id="our-story" class="relative bg-[#050608] py-24 sm:py-32 px-6 sm:px-10 lg:px-20 overflow-hidden">
+    <div class="relative z-10 max-w-7xl mx-auto">
+      <!-- Top-Left Pill Badge & Main Heading -->
+      <div class="mb-14 sm:mb-20 reveal-left">
+        <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/[0.03] border border-white/15 mb-6">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#38BDF8]"></span>
+          <span class="text-xs uppercase tracking-[0.22em] text-[#38BDF8] font-medium">OUR STORY</span>
+        </div>
+
+        <h2 class="font-sans text-4xl sm:text-5xl md:text-[56px] font-normal tracking-tight text-[#2CC4E8] leading-[1.12]">
+          The Slower Way.
+        </h2>
+      </div>
+
+      <!-- Two-Column Layout -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+        <!-- Left Column (~45% -> 5 cols): Animated SLOWER Wordmark & Italic Tagline -->
+        <div class="lg:col-span-5 flex flex-col items-center justify-center py-6 sm:py-10 reveal-up">
+          <div class="w-full max-w-md story-hairline mb-10 sm:mb-12"></div>
+
+          <div
+            id="slower-story-wordmark"
+            class="slower-wordmark-gradient font-sans font-extrabold text-5xl sm:text-6xl xl:text-[72px] tracking-[0.04em] uppercase leading-none select-none text-center"
+          >
+            SLOWER
+          </div>
+
+          <div class="mt-7 sm:mt-8 text-center space-y-1.5 text-sm sm:text-base italic">
+            <p class="text-slate-200">Slower isn’t about moving less.</p>
+            <p class="text-[#38BDF8]">It’s about making every move matter.</p>
+          </div>
+
+          <div class="w-full max-w-md story-hairline mt-10 sm:mt-12"></div>
+        </div>
+
+        <!-- Right Column (~55% -> 7 cols): Left Cyan Accent Border & Gradient Story Panel -->
+        <div class="lg:col-span-7 reveal-up" style="transition-delay: 0.15s;">
+          <div
+            class="border-l-[1.5px] border-[#22D3EE] pl-6 sm:pl-10 pr-4 sm:pr-8 py-7 sm:py-9 space-y-6 text-sm sm:text-base leading-[1.8]"
+            style="background: linear-gradient(90deg, rgba(34, 211, 238, 0.065) 0%, rgba(34, 211, 238, 0.015) 65%, transparent 100%);"
+          >
+            <p class="text-[#F8FAFC] font-normal">
+              Slower was founded on a different belief: truly meaningful achievements don’t come from doing everything as quickly as possible, but from understanding the right problems, thinking things through, and consistently creating solutions that make a difference.
+            </p>
+            <p class="text-[#94A3B8] font-normal">
+              The name Slower represents how we choose to move forward. We don’t slow down to stand still. We take the time to see things more deeply, make better decisions, and create outcomes that last.
+            </p>
+            <p class="text-[#94A3B8] font-normal">
+              Because, in the end, what matters is not how fast we move, but what we create along the way. In 2026, Slower was founded with a team of 11.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom-Right Motion Control Button -->
+      <div class="mt-10 sm:mt-12 flex justify-end">
+        <button
+          type="button"
+          id="toggle-story-motion"
+          aria-pressed="false"
+          class="px-4 py-1.5 rounded-full bg-white/[0.03] hover:bg-white/[0.08] border border-white/20 text-xs text-slate-300 hover:text-white tracking-wide transition-all cursor-pointer"
+        >
+          Pause motion
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SECTION 3: OUR MISSION (Matched to our mission_2.png)
+       ===================================================================== -->
+  <section id="mission" class="relative min-h-[85vh] lg:h-screen lg:min-h-[680px] bg-[#03060C] flex items-center overflow-hidden py-24 px-6 sm:px-12 lg:px-20">
+    <!-- Z-0: Subtle Deep-Space Starfield Canvas -->
+    <canvas id="mission-space-canvas" class="absolute inset-0 z-0 w-full h-full pointer-events-none"></canvas>
+
+    <!-- Z-0: Right & Bottom-Right Sci-Fi Earth Horizon, Milky Way, City Lights, Geodesic Dome & Neon Orbital Arcs -->
+    <div class="absolute inset-0 z-0 pointer-events-none overflow-hidden">
+      <!-- Radial Cyan & Violet Atmospheric Glow on Bottom-Right -->
+      <div class="absolute -bottom-32 -right-24 w-[780px] h-[600px] rounded-full bg-gradient-to-tl from-[#0284C7]/40 via-[#38BDF8]/20 to-[#9333EA]/20 blur-[120px]"></div>
+
+      <svg class="absolute bottom-0 right-0 w-full lg:w-[86%] h-full object-cover" viewBox="0 0 1200 800" fill="none" preserveAspectRatio="xMaxYMax slice" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <!-- Electric-Blue Atmospheric Horizon Rim -->
+          <linearGradient id="earthHorizonRim" x1="270" y1="780" x2="1190" y2="385" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#00D2FF" stop-opacity="0.15" />
+            <stop offset="28%" stop-color="#00D2FF" stop-opacity="1" />
+            <stop offset="68%" stop-color="#38BDF8" stop-opacity="1" />
+            <stop offset="100%" stop-color="#A855F7" stop-opacity="0.9" />
+          </linearGradient>
+
+          <!-- Earth Deep Ocean & Atmosphere Shading -->
+          <radialGradient id="earthOceanSphere" cx="74%" cy="84%" r="64%">
+            <stop offset="0%" stop-color="#0E2A56" />
+            <stop offset="48%" stop-color="#071734" />
+            <stop offset="85%" stop-color="#040D20" />
+            <stop offset="100%" stop-color="#02050D" />
+          </radialGradient>
+
+          <!-- Diagonal Milky Way Stardust Band -->
+          <linearGradient id="milkyWayBand" x1="390" y1="730" x2="820" y2="140" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#94A3B8" stop-opacity="0" />
+            <stop offset="45%" stop-color="#E2E8F0" stop-opacity="0.22" />
+            <stop offset="75%" stop-color="#38BDF8" stop-opacity="0.12" />
+            <stop offset="100%" stop-color="#03060C" stop-opacity="0" />
+          </linearGradient>
+
+          <!-- Translucent Geodesic AI Dome Glow -->
+          <radialGradient id="geodesicDomeFill" cx="50%" cy="45%" r="55%">
+            <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.14" />
+            <stop offset="65%" stop-color="#0284C7" stop-opacity="0.06" />
+            <stop offset="100%" stop-color="#03060C" stop-opacity="0" />
+          </radialGradient>
+
+          <!-- Neon Cyan Orbital Arcs -->
+          <linearGradient id="neonOrbitCyan" x1="480" y1="530" x2="1190" y2="140" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.05" />
+            <stop offset="42%" stop-color="#22D3EE" stop-opacity="0.98" />
+            <stop offset="82%" stop-color="#67E8F9" stop-opacity="0.9" />
+            <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.15" />
+          </linearGradient>
+
+          <!-- Neon Electric Violet / Purple Orbital Arcs -->
+          <linearGradient id="neonOrbitPurple" x1="430" y1="680" x2="1195" y2="110" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#A855F7" stop-opacity="0.05" />
+            <stop offset="45%" stop-color="#C084FC" stop-opacity="0.96" />
+            <stop offset="85%" stop-color="#9333EA" stop-opacity="0.88" />
+            <stop offset="100%" stop-color="#6366F1" stop-opacity="0.2" />
+          </linearGradient>
+
+          <filter id="missionNeonGlow" x="-25%" y="-25%" width="150%" height="150%">
+            <feGaussianBlur stdDeviation="8" result="coloredBlur" />
+            <feMerge>
+              <feMergeNode in="coloredBlur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+
+          <clipPath id="earthGlobeClip">
+            <circle cx="940" cy="1020" r="650" />
+          </clipPath>
+        </defs>
+
+        <!-- Diagonal Milky Way Nebula & Star Cluster -->
+        <path d="M350 760 L785 110 L875 160 L445 790 Z" fill="url(#milkyWayBand)" />
+        <g fill="#F8FAFC" opacity="0.72">
+          <circle cx="595" cy="395" r="1.4" />
+          <circle cx="622" cy="355" r="1.0" />
+          <circle cx="572" cy="442" r="1.6" />
+          <circle cx="660" cy="298" r="1.2" />
+          <circle cx="535" cy="490" r="1.4" />
+          <circle cx="695" cy="245" r="0.9" />
+          <circle cx="500" cy="545" r="1.2" />
+          <circle cx="640" cy="325" r="1.5" />
+          <circle cx="725" cy="205" r="1.1" />
+          <circle cx="555" cy="465" r="0.9" />
+          <circle cx="678" cy="272" r="1.3" />
+        </g>
+
+        <!-- Translucent Futuristic Geodesic AI Wireframe Dome Above Right Horizon -->
+        <g opacity="0.58">
+          <circle cx="1015" cy="375" r="215" fill="url(#geodesicDomeFill)" stroke="#38BDF8" stroke-width="1.1" stroke-opacity="0.45" />
+          <ellipse cx="1015" cy="375" rx="215" ry="76" transform="rotate(-16 1015 375)" stroke="#38BDF8" stroke-width="0.9" stroke-opacity="0.35" />
+          <ellipse cx="1015" cy="375" rx="215" ry="145" transform="rotate(22 1015 375)" stroke="#38BDF8" stroke-width="0.9" stroke-opacity="0.3" />
+          <ellipse cx="1015" cy="375" rx="88" ry="215" transform="rotate(-10 1015 375)" stroke="#67E8F9" stroke-width="0.9" stroke-opacity="0.32" />
+          <!-- Geodesic Triangular Mesh Lines & Glowing Nodes -->
+          <g stroke="#7DD3FC" stroke-width="0.95" stroke-opacity="0.52">
+            <line x1="865" y1="305" x2="975" y2="252" />
+            <line x1="975" y1="252" x2="1105" y2="298" />
+            <line x1="975" y1="252" x2="1025" y2="365" />
+            <line x1="865" y1="305" x2="925" y2="405" />
+            <line x1="925" y1="405" x2="1025" y2="365" />
+            <line x1="1025" y1="365" x2="1105" y2="298" />
+            <line x1="925" y1="405" x2="1080" y2="425" />
+            <line x1="1025" y1="365" x2="1080" y2="425" />
+            <line x1="1105" y1="298" x2="1165" y2="372" />
+          </g>
+          <g fill="#BAE6FD">
+            <circle cx="865" cy="305" r="2.8" />
+            <circle cx="975" cy="252" r="3.4" />
+            <circle cx="1105" cy="298" r="2.8" />
+            <circle cx="1025" cy="365" r="3.2" />
+            <circle cx="925" cy="405" r="2.6" />
+            <circle cx="1080" cy="425" r="2.8" />
+          </g>
+        </g>
+
+        <!-- Earth Planet Body -->
+        <circle cx="940" cy="1020" r="650" fill="url(#earthOceanSphere)" />
+
+        <!-- European & Mediterranean Coastline Contours + Golden City Light Web (Clipped to Earth Globe) -->
+        <g clip-path="url(#earthGlobeClip)">
+          <!-- Subtle Landmass Night-Side Silhouette -->
+          <path d="M745 555 Q785 520 835 512 L895 495 Q945 480 985 492 L1045 475 L1120 495 L1185 565 L1155 645 L1065 620 L1025 655 L985 605 L920 595 L865 635 L785 615 Z" fill="#0B1F42" opacity="0.72" />
+          <!-- Mediterranean Sea Dark Basin -->
+          <path d="M815 622 Q885 592 955 602 L1015 642 L1065 618 L1135 645 L1115 695 L830 685 Z" fill="#030B1C" opacity="0.88" />
+
+          <!-- Fine Golden Highway & Coastal City Light Network -->
+          <g stroke="#FBBF24" stroke-linecap="round">
+            <path d="M768 565 Q815 538 862 522 T952 505 T1042 492" stroke-width="1.15" stroke-opacity="0.62" />
+            <path d="M805 608 Q855 572 908 552 T1005 538 T1095 525" stroke-width="1.05" stroke-opacity="0.55" />
+            <path d="M862 522 L908 552 L962 588 L1018 632" stroke-width="1.1" stroke-opacity="0.58" />
+            <path d="M952 505 L938 565 L895 602" stroke-width="0.9" stroke-opacity="0.48" />
+            <path d="M1042 492 L1035 555 L1075 595" stroke-width="0.9" stroke-opacity="0.48" />
+            <path d="M785 668 Q875 655 965 668 T1125 675" stroke-width="1.0" stroke-opacity="0.45" />
+          </g>
+
+          <!-- Warm Golden City Light Clusters -->
+          <g>
+            <circle cx="808" cy="578" r="11" fill="#F59E0B" opacity="0.34" />
+            <circle cx="808" cy="578" r="3.4" fill="#FEF08A" />
+            <circle cx="905" cy="524" r="14" fill="#F59E0B" opacity="0.38" />
+            <circle cx="905" cy="524" r="4.0" fill="#FEF9C3" />
+            <circle cx="978" cy="536" r="12" fill="#F59E0B" opacity="0.34" />
+            <circle cx="978" cy="536" r="3.5" fill="#FEF08A" />
+            <circle cx="972" cy="586" r="9" fill="#F59E0B" opacity="0.32" />
+            <circle cx="972" cy="586" r="2.8" fill="#FEF08A" />
+            <circle cx="998" cy="612" r="10" fill="#F59E0B" opacity="0.32" />
+            <circle cx="998" cy="612" r="3.0" fill="#FEF08A" />
+            <circle cx="1062" cy="512" r="12" fill="#F59E0B" opacity="0.32" />
+            <circle cx="1062" cy="512" r="3.4" fill="#FEF08A" />
+            <circle cx="852" cy="604" r="8" fill="#F59E0B" opacity="0.3" />
+            <circle cx="852" cy="604" r="2.6" fill="#FDE68A" />
+            <circle cx="918" cy="662" r="11" fill="#F59E0B" opacity="0.28" />
+            <circle cx="918" cy="662" r="3.0" fill="#FDE68A" />
+            <circle cx="1055" cy="668" r="12" fill="#F59E0B" opacity="0.3" />
+            <circle cx="1055" cy="668" r="3.2" fill="#FEF08A" />
+          </g>
+        </g>
+
+        <!-- Glowing Electric-Blue Atmospheric Horizon Rim -->
+        <path d="M312 800 A650 650 0 0 1 1200 416" stroke="url(#earthHorizonRim)" stroke-width="14" filter="url(#missionNeonGlow)" opacity="0.92" />
+        <path d="M312 800 A650 650 0 0 1 1200 416" stroke="#E0F2FE" stroke-width="3" opacity="0.98" />
+
+        <!-- Sweeping Neon Cyan & Electric Violet Orbital Light Arcs -->
+        <g class="animate-pulse-slow">
+          <path d="M518 632 C498 308, 795 142, 1185 325" stroke="url(#neonOrbitCyan)" stroke-width="2.6" filter="url(#missionNeonGlow)" />
+          <path d="M602 762 C558 358, 868 118, 1195 255" stroke="url(#neonOrbitPurple)" stroke-width="2.6" filter="url(#missionNeonGlow)" />
+          <path d="M695 795 C718 395, 985 88, 1200 188" stroke="url(#neonOrbitCyan)" stroke-width="2.1" opacity="0.92" />
+          <path d="M785 798 C835 462, 1035 198, 1200 302" stroke="url(#neonOrbitPurple)" stroke-width="2.0" opacity="0.88" />
+        </g>
+      </svg>
+    </div>
+
+    <!-- Z-10: Left-to-Right Dark Space Vignette Keeping Left 60% Crisp & Uncluttered -->
+    <div class="absolute inset-0 z-10 pointer-events-none bg-gradient-to-r from-[#03060C] via-[#03060C]/90 to-transparent"></div>
+
+    <!-- Z-20: Left Side Typography Content (Always Crisp & Visible at Top Layer) -->
+    <div class="relative z-20 max-w-7xl mx-auto w-full">
+      <div class="w-full lg:w-[58%] text-left">
+        <h2 class="font-display text-3xl sm:text-5xl lg:text-[54px] font-extrabold uppercase tracking-tight leading-[1.08] text-white">
+          <span class="block text-white">“WE MEASURE OUR SUCCESS</span>
+          <span class="block text-white">
+            BY THE <span class="text-[#38BDF8] drop-shadow-[0_0_24px_rgba(56,189,248,0.45)]">SUCCESS WE CREATE</span>
+          </span>
+          <span class="block text-[#E2E8F0]">
+            FOR EVERY <span class="text-[#38BDF8] drop-shadow-[0_0_24px_rgba(56,189,248,0.45)]">CUSTOMER”</span>
+          </span>
+        </h2>
+
+        <p class="mt-6 text-slate-300/90 text-base sm:text-lg lg:text-[19px] leading-relaxed max-w-xl font-normal">
+          Our mission is to empower companies to thrive in an AI-driven world by delivering cutting-edge technology solutions that create meaningful and lasting value for our customers.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SECTION 3: OUR COMMITMENTS (Split Screen & Interactive Accordion - 100vh)
+       ===================================================================== -->
+  <section id="commitments" class="relative min-h-screen lg:h-screen flex items-center bg-[#0A0A0A] bg-tech-grid py-20 lg:py-0 px-6 sm:px-10 md:px-16 overflow-hidden">
+    <!-- Subtle Ambient Cyan/Blue Glows -->
+    <div class="pointer-events-none absolute -top-28 -left-24 w-[460px] h-[460px] rounded-full bg-cyan-500/10 blur-[130px]"></div>
+    <div class="pointer-events-none absolute -bottom-32 right-0 w-[520px] h-[520px] rounded-full bg-blue-600/12 blur-[140px]"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+      <!-- Left Column (~42% -> 5 cols): Core Message (Static) -->
+      <div class="lg:col-span-5 space-y-6 reveal-left">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/10">
+          <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
+          <span class="text-xs uppercase tracking-[0.22em] text-cyan-300 font-medium">Our Commitments</span>
+        </div>
+
+        <h2 class="text-4xl sm:text-5xl font-bold tracking-tight leading-[1.12] bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">
+          Move Slower, Build Better!
+        </h2>
+
+        <p class="text-lg sm:text-xl italic text-white/75 leading-relaxed">
+          “Slower doesn't mean less progress. It means more thoughtful progress.”
+        </p>
+
+        <p class="text-sm sm:text-base text-slate-300 font-normal leading-relaxed">
+          In a world that moves faster every day, we believe meaningful progress comes from thoughtful planning, careful consideration, and well-informed decisions. This commitment shapes how we work, grow, and build—ensuring every solution delivers lasting value and real impact for our customers.
+        </p>
+      </div>
+
+      <!-- Right Column (~58% -> 7 cols): 3 Interactive Glassmorphism Accordion Cards -->
+      <div class="lg:col-span-7 space-y-4 sm:space-y-5">
+        <!-- Card 1 -->
+        <div 
+          data-accordion-card 
+          class="commitment-card is-open rounded-2xl p-6 sm:p-7 cursor-pointer reveal-up"
+          style="transition-delay: 0.1s;"
+        >
+          <div class="flex items-center justify-between gap-4">
+            <h3 class="text-lg sm:text-xl font-bold text-white tracking-tight">
+              We work with intention
+            </h3>
+            <span class="accordion-icon w-8 h-8 rounded-full bg-white/[0.06] border border-white/15 flex items-center justify-center text-cyan-400 text-lg font-medium select-none flex-shrink-0">
+              −
+            </span>
+          </div>
+          <div class="accordion-content">
+            <div class="accordion-inner">
+              <p class="pt-3.5 text-sm sm:text-base text-slate-300 font-normal leading-relaxed">
+                We take on the hard problems. Every AI solution we deliver is built to save time, cut manual work, and bring measurable results to daily operations.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div 
+          data-accordion-card 
+          class="commitment-card rounded-2xl p-6 sm:p-7 cursor-pointer reveal-up"
+          style="transition-delay: 0.25s;"
+        >
+          <div class="flex items-center justify-between gap-4">
+            <h3 class="text-lg sm:text-xl font-bold text-white tracking-tight">
+              We grow together
+            </h3>
+            <span class="accordion-icon w-8 h-8 rounded-full bg-white/[0.06] border border-white/15 flex items-center justify-center text-cyan-400 text-lg font-medium select-none flex-shrink-0">
+              +
+            </span>
+          </div>
+          <div class="accordion-content">
+            <div class="accordion-inner">
+              <p class="pt-3.5 text-sm sm:text-base text-slate-300 font-normal leading-relaxed">
+                We treat every customer's goal as our own. With a team built on adaptability and ownership, organizations get a reliable partner committed to their success from day one to final launch.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div 
+          data-accordion-card 
+          class="commitment-card rounded-2xl p-6 sm:p-7 cursor-pointer reveal-up"
+          style="transition-delay: 0.4s;"
+        >
+          <div class="flex items-center justify-between gap-4">
+            <h3 class="text-lg sm:text-xl font-bold text-white tracking-tight">
+              We build for the future
+            </h3>
+            <span class="accordion-icon w-8 h-8 rounded-full bg-white/[0.06] border border-white/15 flex items-center justify-center text-cyan-400 text-lg font-medium select-none flex-shrink-0">
+              +
+            </span>
+          </div>
+          <div class="accordion-content">
+            <div class="accordion-inner">
+              <p class="pt-3.5 text-sm sm:text-base text-slate-300 font-normal leading-relaxed">
+                True innovation starts with a strong, scalable architecture. Instead of chasing short-lived tech trends, we build resilient AI foundations that evolve alongside business needs and drive lasting growth.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SECTION 4: OUR SPIRIT / LEADERSHIP PRINCIPLES (DARK BACKGROUND #06070A)
+       ===================================================================== -->
+  <section id="our-spirit" class="relative bg-obsidian bg-dot-matrix pt-28 pb-24 sm:pt-36 sm:pb-32 overflow-hidden">
+    <!-- Ambient Radial Glows -->
+    <div class="pointer-events-none absolute inset-0 overflow-hidden">
+      <div class="absolute -top-36 left-1/2 -translate-x-1/2 w-[760px] h-[380px] rounded-full bg-gradient-to-r from-indigo-600/15 via-cyan-500/12 to-emerald-500/12 blur-[130px]"></div>
+      <div class="absolute top-1/2 -left-40 w-[380px] h-[380px] rounded-full bg-indigo-500/10 blur-[120px]"></div>
+      <div class="absolute bottom-20 -right-40 w-[380px] h-[380px] rounded-full bg-emerald-500/10 blur-[120px]"></div>
+    </div>
+
+    <div class="relative z-10 max-w-6xl mx-auto px-5 sm:px-8">
+      <!-- Section Hero Header -->
+      <div class="max-w-3xl mx-auto text-center mb-20 sm:mb-28">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.05] border border-white/10 mb-6">
+          <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
+          <span class="text-xs font-semibold tracking-[0.22em] uppercase text-cyan-300">Our Spirit</span>
+        </div>
+
+        <h2 class="font-display text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-white leading-[1.12] mb-6">
+          The
+          <span class="bg-gradient-to-r from-indigo-400 via-cyan-400 to-emerald-400 bg-clip-text text-transparent">
+            Principles
+          </span>
+          Behind Everything We Do
+        </h2>
+
+        <p class="text-base sm:text-lg text-slate-400 leading-relaxed max-w-2xl mx-auto">
+          At Slower, our principles are more than just words. They guide how we think, how we work together, and how we deliver value to our customers. They shape who we are today and who we strive to become tomorrow.
+        </p>
+      </div>
+
+      <!-- Continuous Vertical Connected Line & Alternating Principles -->
+      <div id="timeline-container" class="relative">
+        <!-- Base Static Vertical Track (Left on mobile, Center on md+) -->
+        <div class="absolute top-0 bottom-0 left-5 md:left-1/2 md:-translate-x-1/2 w-[2px] bg-white/[0.08] rounded-full"></div>
+
+        <!-- Dynamic Gradient Fill Line (Extends smoothly on scroll) -->
+        <div
+          id="timeline-fill-line"
+          class="absolute top-0 left-5 md:left-1/2 md:-translate-x-1/2 w-[3px] h-0 rounded-full bg-gradient-to-b from-indigo-500 via-cyan-400 to-emerald-400 shadow-[0_0_20px_rgba(6,182,212,0.65)]"
+        >
+          <!-- Glowing tip dot -->
+          <div class="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2 w-3 h-3 rounded-full bg-white shadow-[0_0_14px_4px_rgba(34,211,238,0.9)]"></div>
+        </div>
+
+        <!-- 4 Alternating Principles -->
+        <div class="space-y-16 sm:space-y-24 md:space-y-28">
+
+          <!-- Principle 01 (Left) -->
+          <article class="principle-item principle-left relative flex flex-col md:flex-row items-start md:items-center group">
+            <!-- Node -->
+            <div class="absolute left-5 md:left-1/2 -translate-x-1/2 top-8 md:top-1/2 md:-translate-y-1/2 z-20 flex items-center justify-center">
+              <span class="node-ring absolute w-5 h-5 rounded-full bg-indigo-400/40"></span>
+              <span class="w-4 h-4 rounded-full bg-obsidian border-2 border-slate-600 transition-all duration-500 group-[.is-active]:border-indigo-400 group-[.is-active]:bg-indigo-400 group-[.is-active]:scale-125 group-[.is-active]:shadow-[0_0_16px_rgba(99,102,241,0.9)]"></span>
+            </div>
+
+            <!-- Left Column Card -->
+            <div class="w-full md:w-1/2 pl-14 md:pl-0 md:pr-14 lg:pr-20 md:text-right">
+              <div class="principle-card rounded-2xl bg-darkCard/90 backdrop-blur-sm border border-white/[0.07] hover:border-indigo-400/40 p-6 sm:p-8">
+                <div class="flex items-center md:justify-end gap-3 mb-3">
+                  <span class="text-xs font-semibold uppercase tracking-widest text-indigo-400 md:order-2">Principle</span>
+                  <span class="principle-num num-1 text-5xl sm:text-6xl font-bold leading-none select-none md:order-1">01</span>
+                </div>
+                <h3 class="font-display text-2xl sm:text-3xl font-bold text-white tracking-tight mb-3">
+                  Good is not where we stop.
+                </h3>
+                <p class="text-slate-400 text-sm sm:text-base leading-relaxed">
+                  We challenge ourselves to go beyond expectations and continuously improve. We set high standards for how we think, work, and deliver, always striving to bring out the best in ourselves and each other.
+                </p>
+              </div>
+            </div>
+
+            <div class="hidden md:block md:w-1/2"></div>
+          </article>
+
+          <!-- Principle 02 (Right) -->
+          <article class="principle-item principle-right relative flex flex-col md:flex-row items-start md:items-center group">
+            <!-- Node -->
+            <div class="absolute left-5 md:left-1/2 -translate-x-1/2 top-8 md:top-1/2 md:-translate-y-1/2 z-20 flex items-center justify-center">
+              <span class="node-ring absolute w-5 h-5 rounded-full bg-cyan-400/40"></span>
+              <span class="w-4 h-4 rounded-full bg-obsidian border-2 border-slate-600 transition-all duration-500 group-[.is-active]:border-cyan-400 group-[.is-active]:bg-cyan-400 group-[.is-active]:scale-125 group-[.is-active]:shadow-[0_0_16px_rgba(6,182,212,0.9)]"></span>
+            </div>
+
+            <div class="hidden md:block md:w-1/2"></div>
+
+            <!-- Right Column Card -->
+            <div class="w-full md:w-1/2 pl-14 md:pl-14 lg:pl-20 text-left">
+              <div class="principle-card rounded-2xl bg-darkCard/90 backdrop-blur-sm border border-white/[0.07] hover:border-cyan-400/40 p-6 sm:p-8">
+                <div class="flex items-center justify-start gap-3 mb-3">
+                  <span class="principle-num num-2 text-5xl sm:text-6xl font-bold leading-none select-none">02</span>
+                  <span class="text-xs font-semibold uppercase tracking-widest text-cyan-400">Principle</span>
+                </div>
+                <h3 class="font-display text-2xl sm:text-3xl font-bold text-white tracking-tight mb-3">
+                  Great ideas deserve to be heard.
+                </h3>
+                <p class="text-slate-400 text-sm sm:text-base leading-relaxed">
+                  We believe the best ideas can come from anyone. We encourage honest conversations, different perspectives, and the courage to speak up. We listen with an open mind and let the strongest ideas move us forward.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Principle 03 (Left) -->
+          <article class="principle-item principle-left relative flex flex-col md:flex-row items-start md:items-center group">
+            <!-- Node -->
+            <div class="absolute left-5 md:left-1/2 -translate-x-1/2 top-8 md:top-1/2 md:-translate-y-1/2 z-20 flex items-center justify-center">
+              <span class="node-ring absolute w-5 h-5 rounded-full bg-teal-400/40"></span>
+              <span class="w-4 h-4 rounded-full bg-obsidian border-2 border-slate-600 transition-all duration-500 group-[.is-active]:border-teal-400 group-[.is-active]:bg-teal-400 group-[.is-active]:scale-125 group-[.is-active]:shadow-[0_0_16px_rgba(20,184,166,0.9)]"></span>
+            </div>
+
+            <!-- Left Column Card -->
+            <div class="w-full md:w-1/2 pl-14 md:pl-0 md:pr-14 lg:pr-20 md:text-right">
+              <div class="principle-card rounded-2xl bg-darkCard/90 backdrop-blur-sm border border-white/[0.07] hover:border-teal-400/40 p-6 sm:p-8">
+                <div class="flex items-center md:justify-end gap-3 mb-3">
+                  <span class="text-xs font-semibold uppercase tracking-widest text-teal-400 md:order-2">Principle</span>
+                  <span class="principle-num num-3 text-5xl sm:text-6xl font-bold leading-none select-none md:order-1">03</span>
+                </div>
+                <h3 class="font-display text-2xl sm:text-3xl font-bold text-white tracking-tight mb-3">
+                  Their goals are our starting point.
+                </h3>
+                <p class="text-slate-400 text-sm sm:text-base leading-relaxed">
+                  We put ourselves in our customers' shoes to understand what truly matters to them. We look beyond the task, focus on their goals, and work to deliver solutions that create real value.
+                </p>
+              </div>
+            </div>
+
+            <div class="hidden md:block md:w-1/2"></div>
+          </article>
+
+          <!-- Principle 04 (Right) -->
+          <article class="principle-item principle-right relative flex flex-col md:flex-row items-start md:items-center group">
+            <!-- Node -->
+            <div class="absolute left-5 md:left-1/2 -translate-x-1/2 top-8 md:top-1/2 md:-translate-y-1/2 z-20 flex items-center justify-center">
+              <span class="node-ring absolute w-5 h-5 rounded-full bg-emerald-400/40"></span>
+              <span class="w-4 h-4 rounded-full bg-obsidian border-2 border-slate-600 transition-all duration-500 group-[.is-active]:border-emerald-400 group-[.is-active]:bg-emerald-400 group-[.is-active]:scale-125 group-[.is-active]:shadow-[0_0_16px_rgba(16,185,129,0.9)]"></span>
+            </div>
+
+            <div class="hidden md:block md:w-1/2"></div>
+
+            <!-- Right Column Card -->
+            <div class="w-full md:w-1/2 pl-14 md:pl-14 lg:pl-20 text-left">
+              <div class="principle-card rounded-2xl bg-darkCard/90 backdrop-blur-sm border border-white/[0.07] hover:border-emerald-400/40 p-6 sm:p-8">
+                <div class="flex items-center justify-start gap-3 mb-3">
+                  <span class="principle-num num-4 text-5xl sm:text-6xl font-bold leading-none select-none">04</span>
+                  <span class="text-xs font-semibold uppercase tracking-widest text-emerald-400">Principle</span>
+                </div>
+                <h3 class="font-display text-2xl sm:text-3xl font-bold text-white tracking-tight mb-3">
+                  We own the outcome, not just the task.
+                </h3>
+                <p class="text-slate-400 text-sm sm:text-base leading-relaxed">
+                  We take responsibility for what we do, act proactively, and follow through on our commitments. When challenges arise, we step forward, find solutions, and stay accountable for the results.
+                </p>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SMOOTH VISUAL TRANSITION BRIDGE (DARK #06070A -> LIGHT #F8FAFC)
+       ===================================================================== -->
+  <div class="relative h-28 sm:h-36 bg-gradient-to-b from-[#06070A] via-[#1E293B]/35 to-[#F8FAFC] overflow-hidden">
+    <!-- Continuation of center line fading gracefully into the light section -->
+    <div class="absolute top-0 bottom-4 left-5 md:left-1/2 md:-translate-x-1/2 w-[2px] bg-gradient-to-b from-emerald-400/70 via-cyan-400/30 to-transparent"></div>
+  </div>
+
+  <!-- =====================================================================
+       SECTION 5: LEADERSHIP / CEO SHARE (LIGHT, SPACIOUS BACKGROUND #F8FAFC)
+       ===================================================================== -->
+  <section id="leadership" class="relative bg-lightCanvas text-slate-900 py-20 sm:py-28 lg:py-36 overflow-hidden">
+    <!-- Subtle Sky-Blue / Cyan Ambient Glow matching the portrait halo -->
+    <div class="pointer-events-none absolute top-1/2 left-0 lg:left-[12%] -translate-y-1/2 w-[500px] h-[500px] rounded-full bg-gradient-to-tr from-sky-200/50 via-cyan-100/40 to-indigo-100/40 blur-[100px]"></div>
+
+    <div class="relative z-10 max-w-6xl mx-auto px-5 sm:px-8">
+      <!-- Two-Column Layout: 40% Left (Portrait) / 60% Right (Content) -->
+      <div class="flex flex-col lg:flex-row items-center gap-12 lg:gap-16 xl:gap-24">
+
+        <!-- LEFT COLUMN (40% on Desktop, Vertically Centered) -->
+        <div class="w-full lg:w-[40%] flex flex-col items-center justify-center reveal-leadership">
+          <!-- Interactive Circular Portrait Frame -->
+          <div
+            id="ceo-dropzone"
+            role="button"
+            tabindex="0"
+            aria-label="Upload or change CEO portrait photo for Rikin Shah"
+            class="group relative w-72 h-72 sm:w-80 sm:h-80 xl:w-[350px] xl:h-[350px] rounded-full p-2.5 bg-gradient-to-tr from-sky-200/80 via-white to-cyan-100/80 shadow-[0_24px_60px_-15px_rgba(14,116,144,0.22)] border border-sky-200/70 cursor-pointer transition-all duration-500 hover:scale-[1.02] hover:shadow-[0_28px_70px_-12px_rgba(6,182,212,0.32)] focus:outline-none focus:ring-4 focus:ring-cyan-400/40"
+          >
+            <!-- Inner Circular Frame -->
+            <div class="relative w-full h-full rounded-full overflow-hidden bg-gradient-to-b from-white via-sky-50/70 to-cyan-100/60 flex items-center justify-center">
+              
+              <!-- Default High-Craft SVG Executive Portrait Illustration -->
+              <svg
+                id="ceo-svg-placeholder"
+                viewBox="0 0 400 400"
+                class="w-full h-full object-cover transition-opacity duration-500"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <defs>
+                  <radialGradient id="haloBg" cx="50%" cy="42%" r="58%">
+                    <stop offset="0%" stop-color="#FFFFFF" />
+                    <stop offset="68%" stop-color="#F0F9FF" />
+                    <stop offset="100%" stop-color="#E0F2FE" />
+                  </radialGradient>
+                  <linearGradient id="jacketGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#334155" />
+                    <stop offset="100%" stop-color="#1E293B" />
+                  </linearGradient>
+                  <linearGradient id="shirtGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#3B4D6B" />
+                    <stop offset="100%" stop-color="#27364F" />
+                  </linearGradient>
+                  <linearGradient id="skinGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#E6B89C" />
+                    <stop offset="100%" stop-color="#CE9779" />
+                  </linearGradient>
+                  <linearGradient id="hairGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#292524" />
+                    <stop offset="100%" stop-color="#1C1917" />
+                  </linearGradient>
+                </defs>
+
+                <!-- Soft Ice-Blue Studio Backdrop -->
+                <circle cx="200" cy="200" r="200" fill="url(#haloBg)" />
+
+                <!-- Long Dark Wavy Hair Back -->
+                <path d="M126 155 C112 200, 108 250, 128 282 C152 292, 255 292, 278 275 C295 245, 290 190, 272 145 C255 105, 145 110, 126 155 Z" fill="url(#hairGrad)" />
+
+                <!-- Casual Executive Jacket & Navy Collar -->
+                <path d="M55 395 C65 318, 118 285, 200 285 C282 285, 335 318, 345 395 Z" fill="url(#jacketGrad)" />
+                <path d="M135 288 L200 355 L265 288 C242 280, 158 280, 135 288 Z" fill="url(#shirtGrad)" />
+
+                <!-- Neck -->
+                <path d="M168 235 L168 295 C168 312, 232 312, 232 295 L232 235 Z" fill="#C99274" />
+
+                <!-- Face Contour -->
+                <path d="M138 158 C138 104, 262 104, 262 158 C262 214, 240 258, 200 258 C160 258, 138 214, 138 158 Z" fill="url(#skinGrad)" />
+
+                <!-- Hair Top & Side Locks -->
+                <path d="M137 166 C135 128, 158 104, 200 104 C242 104, 266 128, 263 168 C260 144, 246 126, 200 124 C154 126, 140 144, 137 166 Z" fill="url(#hairGrad)" />
+
+                <!-- Eyebrows -->
+                <path d="M158 162 Q173 155 186 161" stroke="#292524" stroke-width="4.5" stroke-linecap="round" fill="none" />
+                <path d="M214 161 Q227 155 242 162" stroke="#292524" stroke-width="4.5" stroke-linecap="round" fill="none" />
+
+                <!-- Warm Expressive Eyes -->
+                <circle cx="173" cy="175" r="5" fill="#1C1917" />
+                <circle cx="174.5" cy="173.5" r="1.6" fill="#FFFFFF" />
+                <circle cx="227" cy="175" r="5" fill="#1C1917" />
+                <circle cx="228.5" cy="173.5" r="1.6" fill="#FFFFFF" />
+
+                <!-- Nose -->
+                <path d="M200 172 L195 201 Q200 206 207 201" stroke="#B67D5E" stroke-width="3.5" stroke-linecap="round" fill="none" />
+
+                <!-- Salt-and-Pepper Goatee & Mustache -->
+                <path d="M174 216 Q200 206 226 216 Q220 223 200 219 Q180 223 174 216 Z" fill="#292524" />
+                <path d="M178 232 Q200 264 222 232 Q212 248 200 248 Q188 248 178 232 Z" fill="#44403C" />
+                <path d="M188 241 Q200 255 212 241" stroke="#CBD5E1" stroke-width="3" stroke-linecap="round" fill="none" />
+
+                <!-- Warm Authentic Smile -->
+                <path d="M180 220 Q200 237 220 220 Z" fill="#FFFFFF" />
+                <path d="M180 220 Q200 237 220 220" stroke="#9A6347" stroke-width="2" fill="none" />
+              </svg>
+
+              <!-- Uploaded Actual Photo (Hidden until user selects/drops their local image) -->
+              <img
+                id="ceo-uploaded-img"
+                src=""
+                alt="Rikin Shah, CEO of Slower"
+                class="hidden w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+              />
+
+              <!-- Subtle Non-Intrusive Hover Overlay for Uploading / Changing Photo -->
+              <div
+                id="ceo-upload-overlay"
+                class="absolute inset-0 bg-slate-900/45 backdrop-blur-[2px] opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center text-white px-6 text-center"
+              >
+                <div class="w-11 h-11 rounded-full bg-white/20 border border-white/30 flex items-center justify-center mb-2.5">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+                  </svg>
+                </div>
+                <span id="upload-overlay-label" class="text-xs sm:text-sm font-semibold tracking-wide">
+                  Click or drop photo to load Rikin's portrait
+                </span>
+                <span class="text-[11px] text-sky-200 mt-1">PNG, JPG, or WEBP</span>
+              </div>
+            </div>
+
+            <!-- Hidden File Input -->
+            <input
+              id="ceo-file-input"
+              type="file"
+              accept="image/*"
+              class="hidden"
+            />
+          </div>
+
+          <!-- Subtle Interactive Helper Pill under the circle (Hides automatically once photo is uploaded) -->
+          <button
+            id="upload-helper-pill"
+            type="button"
+            class="mt-5 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-slate-200/90 shadow-sm text-xs font-medium text-slate-600 hover:text-cyan-700 hover:border-cyan-300 transition-colors cursor-pointer"
+          >
+            <span class="w-2 h-2 rounded-full bg-cyan-500 animate-pulse"></span>
+            <span>Load local CEO photo</span>
+          </button>
+        </div>
+
+        <!-- RIGHT COLUMN (60% on Desktop) -->
+        <div class="w-full lg:w-[60%] reveal-leadership" style="transition-delay: 140ms;">
+          <!-- Eyebrow Badge -->
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-50 border border-indigo-100 mb-5">
+            <span class="w-1.5 h-1.5 rounded-full bg-indigo-600"></span>
+            <span class="text-xs font-bold tracking-[0.22em] uppercase text-indigo-700">Leadership</span>
+          </div>
+
+          <!-- Name & Title -->
+          <h2 class="font-display text-4xl sm:text-5xl font-bold tracking-tight text-slate-900 leading-tight">
+            Rikin Shah
+          </h2>
+          <p class="mt-1.5 text-lg sm:text-xl font-semibold bg-gradient-to-r from-indigo-600 to-cyan-600 bg-clip-text text-transparent">
+            CEO, Slower
+          </p>
+
+          <!-- Divider -->
+          <div class="w-16 h-1 rounded-full bg-gradient-to-r from-indigo-500 to-cyan-400 my-7"></div>
+
+          <!-- Bio Paragraphs -->
+          <div class="space-y-5 text-base sm:text-lg text-slate-600 leading-relaxed">
+            <p>
+              Our CEO believes in helping organizations move beyond traditional consulting models by combining technology investment, exceptional talent, and scalable engineering practices.
+            </p>
+            <p>
+              As a broad-scale technology systems integrator, Slower leverages its global reach and expertise to accelerate digital transformation and deliver modern, scalable solutions that create meaningful value for customers around the world.
+            </p>
+          </div>
+
+          <!-- Leadership Quote Block -->
+          <blockquote class="relative mt-9 p-6 sm:p-8 rounded-2xl bg-white border border-slate-200/80 shadow-[0_12px_36px_-12px_rgba(15,23,42,0.06)]">
+            <!-- Left Accent Bar -->
+            <div class="absolute top-6 bottom-6 left-0 w-1 rounded-r-full bg-gradient-to-b from-indigo-500 via-cyan-500 to-emerald-400"></div>
+
+            <!-- Decorative Quote Icon -->
+            <svg class="w-8 h-8 text-cyan-500/25 mb-3" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z" />
+            </svg>
+
+            <p class="font-display text-xl sm:text-2xl font-semibold text-slate-900 leading-snug">
+              “Technology creates lasting value when people can understand it, use it, and keep improving it.”
+            </p>
+
+            <footer class="mt-4 flex items-center gap-2 text-sm font-semibold tracking-wide text-slate-500">
+              <span>— Rikin Shah</span>
+            </footer>
+          </blockquote>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SECTION 6: WANT TO LEARN MORE ABOUT SLOWER? (Project Inquiry Form)
+       ===================================================================== -->
+  <section id="contact" class="relative bg-[#050B18] py-28 px-6 md:px-16 overflow-hidden">
+    <!-- Subtle Dark Navy Depth Accent -->
+    <div class="pointer-events-none absolute top-0 right-0 w-[520px] h-[520px] rounded-full bg-blue-600/10 blur-[140px]"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
+      <!-- Left Column (~62% -> 8 cols): Bright White / Blue-Tinted Form Surface -->
+      <div class="lg:col-span-8 bg-[#F8FAFF] text-[#0A192F] rounded-3xl p-7 sm:p-10 md:p-12 shadow-2xl reveal-up">
+        <p class="text-xs uppercase tracking-[0.22em] font-semibold text-blue-600 mb-2">
+          Project Inquiry
+        </p>
+        <h2 class="text-3xl sm:text-4xl font-bold text-[#0A192F] tracking-tight mb-3">
+          Let's talk about what you're building
+        </h2>
+        <p class="text-sm text-slate-500 mb-8 leading-relaxed">
+          Tell us a little about your needs. Our team will get back to you to explore how we can help.
+        </p>
+
+        <!-- Validation Alert Banner (Hidden by default) -->
+        <div id="form-error-banner" class="hidden mb-6 p-4 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm flex items-start gap-3">
+          <svg class="w-5 h-5 text-red-500 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+          </svg>
+          <span id="form-error-text">Please complete all required fields highlighted below.</span>
+        </div>
+
+        <form id="project-inquiry-form" novalidate class="space-y-6">
+          <!-- Contact Details Grid -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <!-- Full Name* -->
+            <div>
+              <label for="fullName" class="block text-sm font-semibold text-[#0A192F] mb-1.5">
+                Full Name <span class="text-blue-600">*</span>
+              </label>
+              <input 
+                type="text" 
+                id="fullName" 
+                name="fullName" 
+                required
+                placeholder="David Nguyen"
+                class="w-full rounded-xl bg-white border border-slate-200 px-4 py-3 text-sm text-[#0A192F] placeholder:text-slate-400 focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-600/15 transition-all"
+              />
+            </div>
+
+            <!-- Work Email* -->
+            <div>
+              <label for="workEmail" class="block text-sm font-semibold text-[#0A192F] mb-1.5">
+                Work Email <span class="text-blue-600">*</span>
+              </label>
+              <input 
+                type="email" 
+                id="workEmail" 
+                name="workEmail" 
+                required
+                placeholder="david@abcompany.vn"
+                class="w-full rounded-xl bg-white border border-slate-200 px-4 py-3 text-sm text-[#0A192F] placeholder:text-slate-400 focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-600/15 transition-all"
+              />
+            </div>
+
+            <!-- Company Name (Optional) -->
+            <div>
+              <label for="companyName" class="block text-sm font-semibold text-[#0A192F] mb-1.5">
+                Company Name <span class="text-slate-400 font-normal text-xs">(Optional)</span>
+              </label>
+              <input 
+                type="text" 
+                id="companyName" 
+                name="companyName" 
+                placeholder="ab company"
+                class="w-full rounded-xl bg-white border border-slate-200 px-4 py-3 text-sm text-[#0A192F] placeholder:text-slate-400 focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-600/15 transition-all"
+              />
+            </div>
+
+            <!-- Phone Number (Optional) -->
+            <div>
+              <label for="phoneNumber" class="block text-sm font-semibold text-[#0A192F] mb-1.5">
+                Phone Number <span class="text-slate-400 font-normal text-xs">(Optional)</span>
+              </label>
+              <input 
+                type="tel" 
+                id="phoneNumber" 
+                name="phoneNumber" 
+                placeholder="0123456789"
+                class="w-full rounded-xl bg-white border border-slate-200 px-4 py-3 text-sm text-[#0A192F] placeholder:text-slate-400 focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-600/15 transition-all"
+              />
+            </div>
+          </div>
+
+          <!-- Services of Interest* (Multi-select checkboxes) -->
+          <div id="services-fieldset">
+            <label class="block text-sm font-semibold text-[#0A192F] mb-2.5">
+              Services of Interest <span class="text-blue-600">*</span>
+              <span class="text-xs font-normal text-slate-500 ml-1">(Select all that apply)</span>
+            </label>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <label class="service-checkbox-label flex items-center gap-3 p-3.5 rounded-xl bg-white border border-slate-200 cursor-pointer hover:border-blue-400 transition-all select-none">
+                <input type="checkbox" name="services" value="Software Product Development" class="w-4 h-4 rounded accent-blue-600 text-blue-600 focus:ring-blue-500" />
+                <span class="text-sm text-slate-700 font-medium">Software Product Development</span>
+              </label>
+
+              <label class="service-checkbox-label flex items-center gap-3 p-3.5 rounded-xl bg-white border border-slate-200 cursor-pointer hover:border-blue-400 transition-all select-none">
+                <input type="checkbox" name="services" value="AI & Intelligent Automation" class="w-4 h-4 rounded accent-blue-600 text-blue-600 focus:ring-blue-500" />
+                <span class="text-sm text-slate-700 font-medium">AI &amp; Intelligent Automation</span>
+              </label>
+
+              <label class="service-checkbox-label flex items-center gap-3 p-3.5 rounded-xl bg-white border border-slate-200 cursor-pointer hover:border-blue-400 transition-all select-none">
+                <input type="checkbox" name="services" value="Document & Data Processing" class="w-4 h-4 rounded accent-blue-600 text-blue-600 focus:ring-blue-500" />
+                <span class="text-sm text-slate-700 font-medium">Document &amp; Data Processing</span>
+              </label>
+
+              <label class="service-checkbox-label flex items-center gap-3 p-3.5 rounded-xl bg-white border border-slate-200 cursor-pointer hover:border-blue-400 transition-all select-none">
+                <input type="checkbox" name="services" value="Cloud & DevOps Engineering" class="w-4 h-4 rounded accent-blue-600 text-blue-600 focus:ring-blue-500" />
+                <span class="text-sm text-slate-700 font-medium">Cloud &amp; DevOps Engineering</span>
+              </label>
+
+              <label class="service-checkbox-label flex items-center gap-3 p-3.5 rounded-xl bg-white border border-slate-200 cursor-pointer hover:border-blue-400 transition-all select-none">
+                <input type="checkbox" name="services" value="Dedicated Teams & Managed Services" class="w-4 h-4 rounded accent-blue-600 text-blue-600 focus:ring-blue-500" />
+                <span class="text-sm text-slate-700 font-medium">Dedicated Teams &amp; Managed Services</span>
+              </label>
+
+              <label class="service-checkbox-label flex items-center gap-3 p-3.5 rounded-xl bg-white border border-slate-200 cursor-pointer hover:border-blue-400 transition-all select-none">
+                <input type="checkbox" name="services" value="Other / Not Sure Yet" class="w-4 h-4 rounded accent-blue-600 text-blue-600 focus:ring-blue-500" />
+                <span class="text-sm text-slate-700 font-medium">Other / Not Sure Yet</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Preferred Timeline (Interactive Custom Dropdown Select Box) -->
+          <div class="relative">
+            <label class="block text-sm font-semibold text-[#0A192F] mb-1.5">
+              Preferred Timeline <span class="text-slate-400 font-normal text-xs">(Optional)</span>
+            </label>
+            <input type="hidden" id="preferredTimeline" name="preferredTimeline" value="" />
+
+            <button 
+              type="button" 
+              id="timeline-dropdown-trigger"
+              aria-haspopup="listbox"
+              aria-expanded="false"
+              class="w-full rounded-xl bg-white border border-slate-200 px-4 py-3 text-sm text-left flex items-center justify-between hover:border-blue-400 focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-600/15 transition-all"
+            >
+              <span id="timeline-selected-text" class="text-slate-400">Select a preferred timeline...</span>
+              <svg id="timeline-chevron" class="w-4 h-4 text-slate-500 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+              </svg>
+            </button>
+
+            <!-- Dropdown Options Menu -->
+            <ul 
+              id="timeline-dropdown-menu" 
+              role="listbox"
+              class="hidden absolute z-30 mt-2 w-full rounded-xl bg-white border border-slate-200 shadow-xl py-1.5 text-sm overflow-hidden"
+            >
+              <li role="option" data-value="ASAP" class="timeline-option px-4 py-2.5 text-slate-700 hover:bg-blue-50 hover:text-blue-700 cursor-pointer flex items-center justify-between">
+                <span>ASAP</span>
+              </li>
+              <li role="option" data-value="Within 1 month" class="timeline-option px-4 py-2.5 text-slate-700 hover:bg-blue-50 hover:text-blue-700 cursor-pointer flex items-center justify-between">
+                <span>Within 1 month</span>
+              </li>
+              <li role="option" data-value="Within 1–3 months" class="timeline-option px-4 py-2.5 text-slate-700 hover:bg-blue-50 hover:text-blue-700 cursor-pointer flex items-center justify-between">
+                <span>Within 1–3 months</span>
+              </li>
+              <li role="option" data-value="3+ months" class="timeline-option px-4 py-2.5 text-slate-700 hover:bg-blue-50 hover:text-blue-700 cursor-pointer flex items-center justify-between">
+                <span>3+ months</span>
+              </li>
+              <li role="option" data-value="Flexible / Exploring" class="timeline-option px-4 py-2.5 text-slate-700 hover:bg-blue-50 hover:text-blue-700 cursor-pointer flex items-center justify-between">
+                <span>Flexible / Exploring</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Project Description* -->
+          <div>
+            <label for="projectDescription" class="block text-sm font-semibold text-[#0A192F] mb-1.5">
+              Project Description <span class="text-blue-600">*</span>
+            </label>
+            <textarea 
+              id="projectDescription" 
+              name="projectDescription" 
+              rows="4" 
+              required
+              placeholder="What are you trying to build, solve, or improve? Share your goals, current challenges, scope, or any details that may help us understand your needs."
+              class="w-full rounded-xl bg-white border border-slate-200 px-4 py-3 text-sm text-[#0A192F] placeholder:text-slate-400 focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-600/15 transition-all resize-y"
+            ></textarea>
+          </div>
+
+          <!-- Privacy Note -->
+          <p class="text-xs text-slate-500 leading-relaxed">
+            Your information will only be used to respond to your inquiry and discuss potential collaboration.*
+          </p>
+
+          <!-- Submit CTA Button -->
+          <div class="pt-2">
+            <button 
+              type="submit" 
+              class="w-full sm:w-auto min-w-[220px] rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] active:scale-[0.99] text-white font-semibold text-sm px-8 py-4 shadow-lg shadow-blue-600/25 transition-all cursor-pointer flex items-center justify-center gap-2"
+            >
+              <span>Submit Inquiry</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+              </svg>
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Right Column (~38% -> 4 cols): Compact High-Trust Technological Expertise Summary -->
+      <div class="lg:col-span-4 text-white space-y-8 lg:pt-4 reveal-up" style="transition-delay: 0.15s;">
+        <div>
+          <span class="inline-block text-xs uppercase tracking-[0.22em] text-cyan-400 font-semibold mb-3">
+            Partner With Slower
+          </span>
+          <h3 class="text-2xl font-bold text-white leading-snug mb-4">
+            Thoughtful engineering built for real enterprise impact.
+          </h3>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            From Ho Chi Minh City to global engineering teams, we embed directly into your workflow to solve high-complexity AI and software challenges.
+          </p>
+        </div>
+
+        <!-- Compact Capability Highlights -->
+        <div class="space-y-5 border-t border-white/10 pt-7">
+          <div class="flex items-start gap-4">
+            <div class="w-10 h-10 rounded-xl bg-blue-600/20 border border-blue-500/30 flex items-center justify-center flex-shrink-0 text-cyan-400">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+              </svg>
+            </div>
+            <div>
+              <h4 class="text-sm font-semibold text-white mb-1">Production-Grade AI &amp; Data</h4>
+              <p class="text-xs text-slate-400 leading-relaxed">
+                Intelligent document processing, workflow automation, and resilient enterprise platforms.
+              </p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-4">
+            <div class="w-10 h-10 rounded-xl bg-blue-600/20 border border-blue-500/30 flex items-center justify-center flex-shrink-0 text-cyan-400">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+            </div>
+            <div>
+              <h4 class="text-sm font-semibold text-white mb-1">Global Standards</h4>
+              <p class="text-xs text-slate-400 leading-relaxed">
+                Senior engineering talent operating seamlessly across international time zones and standards.
+              </p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-4">
+            <div class="w-10 h-10 rounded-xl bg-blue-600/20 border border-blue-500/30 flex items-center justify-center flex-shrink-0 text-cyan-400">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+              </svg>
+            </div>
+            <div>
+              <h4 class="text-sm font-semibold text-white mb-1">End-to-End Outcome Ownership</h4>
+              <p class="text-xs text-slate-400 leading-relaxed">
+                Transparent discovery, clear architectural milestones, and measurable business value.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       MINIMAL ENTERPRISE FOOTER
+       ===================================================================== -->
+  <footer class="bg-[#040812] border-t border-white/10 py-12 px-6 md:px-16 text-slate-400 text-xs">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="flex items-center gap-4">
+        <span class="text-white font-bold text-base tracking-[0.22em] uppercase">SLOWER</span>
+        <span class="text-slate-600">|</span>
+        <span>AI Professional Services • Ho Chi Minh City</span>
+      </div>
+
+      <div class="flex flex-wrap justify-center gap-6 uppercase tracking-wider">
+        <a href="#about" class="hover:text-white transition-colors">About</a>
+        <a href="#our-story" class="hover:text-white transition-colors">Our Story</a>
+        <a href="#mission" class="hover:text-white transition-colors">Mission</a>
+        <a href="#commitments" class="hover:text-white transition-colors">Commitments</a>
+        <a href="#our-spirit" class="hover:text-white transition-colors">Our Spirit</a>
+        <a href="#leadership" class="hover:text-white transition-colors">Leadership</a>
+        <a href="#contact" class="hover:text-white transition-colors">Contact</a>
+      </div>
+
+      <div>
+        &copy; 2026 Slower. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       SUCCESS MESSAGE MODAL OVERLAY (Centered on screen after submission)
+       ===================================================================== -->
+  <div id="success-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#030712]/80 backdrop-blur-md">
+    <div class="bg-white text-[#0A192F] rounded-2xl max-w-lg w-full p-8 sm:p-10 text-center shadow-2xl border border-slate-100 transform transition-all">
+      <!-- Checkmark Badge -->
+      <div class="w-16 h-16 rounded-full bg-blue-50 border border-blue-100 text-blue-600 flex items-center justify-center mx-auto mb-6">
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M5 13l4 4L19 7"></path>
+        </svg>
+      </div>
+
+      <h3 class="text-2xl sm:text-3xl font-bold text-[#0A192F] mb-3 tracking-tight">
+        Thank you for reaching out!
+      </h3>
+
+      <p class="text-sm sm:text-base text-slate-600 leading-relaxed mb-8">
+        We've received your inquiry. Our team will review your information and get back to you as soon as possible.
+      </p>
+
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+        <button 
+          type="button" 
+          id="btn-back-about"
+          class="w-full sm:w-auto px-6 py-3 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-sm font-semibold transition-colors cursor-pointer"
+        >
+          Back to About Us
+        </button>
+        <button 
+          type="button" 
+          id="btn-explore-services"
+          class="w-full sm:w-auto px-6 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-[#0A192F] text-sm font-semibold transition-colors cursor-pointer"
+        >
+          Explore Our Services
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       JAVASCRIPT INTERACTIONS
+       ===================================================================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Mobile Navigation Toggle
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const iconOpen = document.getElementById('menu-icon-open');
+      const iconClose = document.getElementById('menu-icon-close');
+
+      function toggleMobileMenu(forceClose = false) {
+        const isCurrentlyHidden = mobileMenu.classList.contains('hidden');
+        if (forceClose || !isCurrentlyHidden) {
+          mobileMenu.classList.add('hidden');
+          iconOpen.classList.remove('hidden');
+          iconClose.classList.add('hidden');
+        } else {
+          mobileMenu.classList.remove('hidden');
+          iconOpen.classList.add('hidden');
+          iconClose.classList.remove('hidden');
+        }
+      }
+
+      if (mobileMenuBtn) {
+        mobileMenuBtn.addEventListener('click', () => toggleMobileMenu());
+      }
+
+      document.querySelectorAll('.mobile-nav-link').forEach(link => {
+        link.addEventListener('click', () => toggleMobileMenu(true));
+      });
+
+      // 1b. Section 2: Our Story Motion Toggle ("Pause motion" / "Resume motion")
+      const toggleMotionBtn = document.getElementById('toggle-story-motion');
+      const storyWordmark = document.getElementById('slower-story-wordmark');
+      if (toggleMotionBtn && storyWordmark) {
+        toggleMotionBtn.addEventListener('click', () => {
+          const isPaused = storyWordmark.classList.toggle('motion-paused');
+          toggleMotionBtn.textContent = isPaused ? 'Resume motion' : 'Pause motion';
+          toggleMotionBtn.setAttribute('aria-pressed', String(isPaused));
+        });
+      }
+
+      // 2. Section 3: Space Starfield Canvas (Left 60% dark & uncluttered, right 40% subtle cosmic stars)
+      const spaceCanvas = document.getElementById('mission-space-canvas');
+      if (spaceCanvas) {
+        const ctx = spaceCanvas.getContext('2d');
+        let stars = [];
+
+        function initSpaceCanvas() {
+          const rect = spaceCanvas.parentElement.getBoundingClientRect();
+          spaceCanvas.width = rect.width;
+          spaceCanvas.height = rect.height;
+          stars = [];
+          const starCount = Math.floor((spaceCanvas.width * spaceCanvas.height) / 14000);
+          for (let i = 0; i < starCount; i++) {
+            const x = Math.random() * spaceCanvas.width;
+            const y = Math.random() * spaceCanvas.height;
+            const isLeftZone = x < spaceCanvas.width * 0.55;
+            stars.push({
+              x,
+              y,
+              r: isLeftZone ? Math.random() * 0.8 + 0.3 : Math.random() * 1.4 + 0.4,
+              alpha: isLeftZone ? Math.random() * 0.22 + 0.05 : Math.random() * 0.65 + 0.2
+            });
+          }
+          drawStars();
+        }
+
+        function drawStars() {
+          ctx.clearRect(0, 0, spaceCanvas.width, spaceCanvas.height);
+          stars.forEach(s => {
+            ctx.beginPath();
+            ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(224, 242, 254, ${s.alpha})`;
+            ctx.fill();
+          });
+        }
+
+        initSpaceCanvas();
+        window.addEventListener('resize', initSpaceCanvas);
+      }
+
+      // 3. Section 3: Our Commitments Interactive Hover & Click Accordion
+      const accordionCards = document.querySelectorAll('[data-accordion-card]');
+
+      function activateCard(targetCard) {
+        accordionCards.forEach(card => {
+          const icon = card.querySelector('.accordion-icon');
+          if (card === targetCard) {
+            card.classList.add('is-open');
+            if (icon) icon.textContent = '−';
+          } else {
+            card.classList.remove('is-open');
+            if (icon) icon.textContent = '+';
+          }
+        });
+      }
+
+      accordionCards.forEach(card => {
+        card.addEventListener('mouseenter', () => {
+          activateCard(card);
+        });
+
+        card.addEventListener('click', () => {
+          const isOpen = card.classList.contains('is-open');
+          const icon = card.querySelector('.accordion-icon');
+          if (isOpen) {
+            card.classList.remove('is-open');
+            if (icon) icon.textContent = '+';
+          } else {
+            activateCard(card);
+          }
+        });
+      });
+
+      // 4. IntersectionObserver for Scroll Reveal Animations
+      const revealElements = document.querySelectorAll('.reveal-left, .reveal-up');
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('reveal-visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, {
+        threshold: 0.14,
+        rootMargin: '0px 0px -40px 0px'
+      });
+
+      revealElements.forEach(el => revealObserver.observe(el));
+
+      // 5. Section 4 & 5: Scroll-Driven Vertical Line Extension, Principle Reveals & Interactive CEO Portrait Loader
+      const timelineContainer = document.getElementById('timeline-container');
+      const timelineFillLine = document.getElementById('timeline-fill-line');
+      const principleItems = document.querySelectorAll('.principle-item');
+      const leadershipReveals = document.querySelectorAll('.reveal-leadership');
+
+      const dropzone = document.getElementById('ceo-dropzone');
+      const fileInput = document.getElementById('ceo-file-input');
+      const svgPlaceholder = document.getElementById('ceo-svg-placeholder');
+      const uploadedImg = document.getElementById('ceo-uploaded-img');
+      const overlayLabel = document.getElementById('upload-overlay-label');
+      const helperPill = document.getElementById('upload-helper-pill');
+
+      let spiritTicking = false;
+
+      function loadPortraitFile(file) {
+        if (!file || !file.type.startsWith('image/')) return;
+        const reader = new FileReader();
+        reader.onload = (event) => {
+          if (event.target && event.target.result) {
+            uploadedImg.src = event.target.result;
+            uploadedImg.classList.remove('hidden');
+            svgPlaceholder.classList.add('hidden');
+            if (overlayLabel) {
+              overlayLabel.textContent = 'Click or drop to change photo';
+            }
+            if (helperPill) {
+              helperPill.classList.add('hidden');
+            }
+          }
+        };
+        reader.readAsDataURL(file);
+      }
+
+      if (dropzone && fileInput) {
+        dropzone.addEventListener('click', () => fileInput.click());
+        dropzone.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            fileInput.click();
+          }
+        });
+
+        dropzone.addEventListener('dragover', (e) => {
+          e.preventDefault();
+          dropzone.classList.add('ring-4', 'ring-cyan-400', 'scale-[1.03]');
+        });
+
+        dropzone.addEventListener('dragleave', () => {
+          dropzone.classList.remove('ring-4', 'ring-cyan-400', 'scale-[1.03]');
+        });
+
+        dropzone.addEventListener('drop', (e) => {
+          e.preventDefault();
+          dropzone.classList.remove('ring-4', 'ring-cyan-400', 'scale-[1.03]');
+          if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) {
+            loadPortraitFile(e.dataTransfer.files[0]);
+          }
+        });
+
+        fileInput.addEventListener('change', (e) => {
+          if (e.target.files && e.target.files[0]) {
+            loadPortraitFile(e.target.files[0]);
+          }
+        });
+      }
+
+      if (helperPill && fileInput) {
+        helperPill.addEventListener('click', () => fileInput.click());
+      }
+
+      function updateSpiritAndLeadership() {
+        const windowHeight = window.innerHeight;
+
+        if (timelineContainer && timelineFillLine) {
+          const rect = timelineContainer.getBoundingClientRect();
+          const totalHeight = rect.height;
+          const triggerPoint = windowHeight * 0.62;
+          const scrolled = triggerPoint - rect.top;
+          const clampedHeight = Math.max(0, Math.min(totalHeight, scrolled));
+
+          timelineFillLine.style.height = `${clampedHeight}px`;
+
+          principleItems.forEach((item) => {
+            const itemRect = item.getBoundingClientRect();
+            const itemFocusY = itemRect.top + itemRect.height * 0.35;
+            if (itemFocusY <= triggerPoint + 36) {
+              item.classList.add('is-active');
+            } else {
+              item.classList.remove('is-active');
+            }
+          });
+        }
+
+        leadershipReveals.forEach((el) => {
+          const elTop = el.getBoundingClientRect().top;
+          if (elTop < windowHeight * 0.85) {
+            el.classList.add('is-visible');
+          }
+        });
+
+        spiritTicking = false;
+      }
+
+      window.addEventListener('scroll', () => {
+        if (!spiritTicking) {
+          window.requestAnimationFrame(updateSpiritAndLeadership);
+          spiritTicking = true;
+        }
+      }, { passive: true });
+
+      window.addEventListener('resize', () => {
+        window.requestAnimationFrame(updateSpiritAndLeadership);
+      }, { passive: true });
+
+      updateSpiritAndLeadership();
+
+      // 6. Section 6: Custom Preferred Timeline Dropdown
+      const dropdownTrigger = document.getElementById('timeline-dropdown-trigger');
+      const dropdownMenu = document.getElementById('timeline-dropdown-menu');
+      const selectedText = document.getElementById('timeline-selected-text');
+      const hiddenInput = document.getElementById('preferredTimeline');
+      const chevron = document.getElementById('timeline-chevron');
+      const timelineOptions = document.querySelectorAll('.timeline-option');
+
+      if (dropdownTrigger && dropdownMenu) {
+        dropdownTrigger.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const isHidden = dropdownMenu.classList.contains('hidden');
+          dropdownMenu.classList.toggle('hidden');
+          dropdownTrigger.setAttribute('aria-expanded', String(isHidden));
+          chevron.style.transform = isHidden ? 'rotate(180deg)' : 'rotate(0deg)';
+        });
+
+        timelineOptions.forEach(option => {
+          option.addEventListener('click', () => {
+            const val = option.getAttribute('data-value');
+            hiddenInput.value = val;
+            selectedText.textContent = val;
+            selectedText.classList.remove('text-slate-400');
+            selectedText.classList.add('text-[#0A192F]', 'font-medium');
+
+            timelineOptions.forEach(opt => opt.classList.remove('bg-blue-50', 'text-blue-700', 'font-semibold'));
+            option.classList.add('bg-blue-50', 'text-blue-700', 'font-semibold');
+
+            dropdownMenu.classList.add('hidden');
+            dropdownTrigger.setAttribute('aria-expanded', 'false');
+            chevron.style.transform = 'rotate(0deg)';
+          });
+        });
+
+        document.addEventListener('click', (e) => {
+          if (!dropdownTrigger.contains(e.target) && !dropdownMenu.contains(e.target)) {
+            dropdownMenu.classList.add('hidden');
+            dropdownTrigger.setAttribute('aria-expanded', 'false');
+            chevron.style.transform = 'rotate(0deg)';
+          }
+        });
+      }
+
+      // Highlight selected service checkbox cards
+      document.querySelectorAll('.service-checkbox-label input[type="checkbox"]').forEach(cb => {
+        cb.addEventListener('change', () => {
+          const label = cb.closest('.service-checkbox-label');
+          if (cb.checked) {
+            label.classList.add('border-blue-600', 'bg-blue-50/60');
+            label.classList.remove('border-slate-200', 'bg-white');
+          } else {
+            label.classList.remove('border-blue-600', 'bg-blue-50/60');
+            label.classList.add('border-slate-200', 'bg-white');
+          }
+        });
+      });
+
+      // 7. Form Validation & Centered Success Screen
+      const inquiryForm = document.getElementById('project-inquiry-form');
+      const errorBanner = document.getElementById('form-error-banner');
+      const errorText = document.getElementById('form-error-text');
+      const successModal = document.getElementById('success-modal');
+      const btnBackAbout = document.getElementById('btn-back-about');
+      const btnExploreServices = document.getElementById('btn-explore-services');
+
+      if (inquiryForm) {
+        inquiryForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+
+          const fullNameInput = document.getElementById('fullName');
+          const workEmailInput = document.getElementById('workEmail');
+          const descriptionInput = document.getElementById('projectDescription');
+          const checkedServices = document.querySelectorAll('input[name="services"]:checked');
+          const servicesFieldset = document.getElementById('services-fieldset');
+
+          // Reset error styles
+          [fullNameInput, workEmailInput, descriptionInput].forEach(el => {
+            el.classList.remove('border-red-500', 'ring-2', 'ring-red-200');
+          });
+          servicesFieldset.classList.remove('p-3', 'rounded-xl', 'bg-red-50/50', 'border', 'border-red-300');
+          errorBanner.classList.add('hidden');
+
+          let missingFields = [];
+
+          if (!fullNameInput.value.trim()) {
+            fullNameInput.classList.add('border-red-500', 'ring-2', 'ring-red-200');
+            missingFields.push('Full Name');
+          }
+
+          const emailVal = workEmailInput.value.trim();
+          const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal);
+          if (!emailVal || !emailValid) {
+            workEmailInput.classList.add('border-red-500', 'ring-2', 'ring-red-200');
+            missingFields.push('valid Work Email');
+          }
+
+          if (checkedServices.length === 0) {
+            servicesFieldset.classList.add('p-3', 'rounded-xl', 'bg-red-50/50', 'border', 'border-red-300');
+            missingFields.push('at least one Service of Interest');
+          }
+
+          if (!descriptionInput.value.trim()) {
+            descriptionInput.classList.add('border-red-500', 'ring-2', 'ring-red-200');
+            missingFields.push('Project Description');
+          }
+
+          if (missingFields.length > 0) {
+            errorText.textContent = `Please provide your ${missingFields.join(', ')}.`;
+            errorBanner.classList.remove('hidden');
+            errorBanner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            return;
+          }
+
+          // Show Centered Success Overlay
+          successModal.classList.remove('hidden');
+
+          // Reset Form State cleanly
+          inquiryForm.reset();
+          document.querySelectorAll('.service-checkbox-label').forEach(label => {
+            label.classList.remove('border-blue-600', 'bg-blue-50/60');
+            label.classList.add('border-slate-200', 'bg-white');
+          });
+          if (hiddenInput && selectedText) {
+            hiddenInput.value = '';
+            selectedText.textContent = 'Select a preferred timeline...';
+            selectedText.classList.add('text-slate-400');
+            selectedText.classList.remove('text-[#0A192F]', 'font-medium');
+          }
+        });
+      }
+
+      if (btnBackAbout) {
+        btnBackAbout.addEventListener('click', () => {
+          successModal.classList.add('hidden');
+          document.getElementById('about').scrollIntoView({ behavior: 'smooth' });
+        });
+      }
+
+      if (btnExploreServices) {
+        btnExploreServices.addEventListener('click', () => {
+          successModal.classList.add('hidden');
+          document.getElementById('commitments').scrollIntoView({ behavior: 'smooth' });
+        });
+      }
+    });
+  </script>
+</body>
+</html>
