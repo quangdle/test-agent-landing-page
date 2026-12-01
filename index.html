@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Slower Careers Landing Page</title>
+    <!-- Compiled Bolt build, vendored as-is. See README "Vendored pages". -->
+    <link rel="stylesheet" href="/vendor/career/index.css" />
+    <script type="module" src="/vendor/career/index.js"></script>
+    <style>
+      /* Header nav "Career" dropdown (patched into the vendored bundle; see
+         README). Opens on hover and keyboard focus; colours follow the page's
+         slate palette. */
+      /* Right-align the nav next to "Join Us" (the header is justify-between;
+         the auto margin takes the free space). */
+      header nav.gap-6 { margin-left: auto; margin-right: 2rem; }
+      .slower-nav-group { position: relative; display: flex; align-items: center; }
+      .slower-nav-trigger {
+        display: inline-flex; align-items: center; gap: 0.25rem;
+        padding: 0; border: 0; background: none;
+        font: inherit; color: inherit; cursor: pointer;
+      }
+      .slower-nav-trigger svg { transition: transform 0.2s ease; }
+      .slower-nav-group:hover .slower-nav-trigger,
+      .slower-nav-group:focus-within .slower-nav-trigger { color: #020617; }
+      .slower-nav-group:hover .slower-nav-trigger svg,
+      .slower-nav-group:focus-within .slower-nav-trigger svg { transform: rotate(180deg); }
+      .slower-nav-menu {
+        position: absolute; top: 100%; left: -1rem; z-index: 60;
+        padding-top: 0.75rem; /* hover bridge between trigger and panel */
+        opacity: 0; visibility: hidden; transform: translateY(-4px);
+        transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s;
+      }
+      .slower-nav-group:hover .slower-nav-menu,
+      .slower-nav-group:focus-within .slower-nav-menu {
+        opacity: 1; visibility: visible; transform: none;
+      }
+      .slower-nav-panel {
+        min-width: 13rem; padding: 0.5rem;
+        background: #fff; border: 1px solid #e2e8f0; border-radius: 0.75rem;
+        box-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.18);
+      }
+      .slower-nav-item {
+        display: block; padding: 0.5rem 0.75rem; border-radius: 0.5rem;
+        color: #475569; white-space: nowrap; transition: background-color 0.15s, color 0.15s;
+      }
+      .slower-nav-item:hover, .slower-nav-item:focus-visible { background: #f1f5f9; color: #020617; }
+      @media (prefers-reduced-motion: reduce) {
+        .slower-nav-menu, .slower-nav-trigger svg { transition: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
